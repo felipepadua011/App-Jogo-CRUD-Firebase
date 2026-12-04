@@ -1,0 +1,32 @@
+{
+  "documents": [
+    {
+      "name": "projects/crud-clientes-1811/databases/(default)/documents/jogadores/0fOEzSlqB4gduHTHNASQfpuwqmB3",
+      "fields": {
+        "acertos": {
+          "integerValue": "8"
+        },
+        "derrotas": {
+          "integerValue": "3"
+        },
+        "email": {
+          "stringValue": "fpadua18@gmail.com"
+        },
+        "criadoEm": {
+          "timestampValue": "2026-11-26T00:22:51.945Z"
+        },
+        "vitorias": {
+          "integerValue": "2"
+        },
+        "empates": {
+          "integerValue": "4"
+        },
+        "nome": {
+          "stringValue": "Felipe"
+        }
+      },
+      "createTime": "2026-11-26T00:22:52.010343Z",
+      "updateTime": "2026-11-26T00:35:28.727998Z"
+    }
+  ]
+}

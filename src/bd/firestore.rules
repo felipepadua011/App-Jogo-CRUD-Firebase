@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// Regras de segurança do Cloud Firestore do ArenaPlay
+//
+// O banco foi criado em "modo de teste" (leitura e escrita liberadas até 25/12/2026):
+//   match /{document=**} { allow read, write: if request.time < timestamp.date(2026, 12, 25); }
+//
+// As regras abaixo são as recomendadas para uso definitivo: só usuários logados
+// acessam o banco, e cada coleção tem só as permissões que o app precisa.
+// Para aplicar: Console do Firebase > Firestore Database > Regras > colar e Publicar.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Jogadores e pontuações (usado no ranking).
+    // Qualquer usuário logado lê; só usuários logados gravam
+    // (no modo online, quem termina a partida soma o resultado dos dois jogadores).
+    match /jogadores/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Partidas do jogo da velha online (multiplayer)
+    match /partidas/{partida} {
+      allow read: if request.auth != null;
+      // Só cria partida como jogador X em nome de si mesmo
+      allow create: if request.auth != null
+        && request.resource.data.jogadorX.uid == request.auth.uid;
+      // Só quem participa (ou quem está entrando como jogador O) altera a partida
+      allow update: if request.auth != null
+        && (request.auth.uid in resource.data.participantes
+            || (resource.data.status == 'aguardando'
+                && request.resource.data.jogadorO.uid == request.auth.uid));
+      // Só quem criou cancela, e só antes de alguém entrar
+      allow delete: if request.auth != null
+        && resource.data.jogadorX.uid == request.auth.uid
+        && resource.data.status == 'aguardando';
+    }
+  }
+}
