@@ -60,6 +60,8 @@ O **ArenaPlay** é um aplicativo móvel de jogos com ranking entre usuários. O 
 
 <a href="presentation/README.md"> Apresentação </a>
 
+<a href="presentation/apresentacao-arenaplay.mp4"> ▶ Vídeo de demonstração do projeto (MP4)</a>
+
 
 # Código
 
