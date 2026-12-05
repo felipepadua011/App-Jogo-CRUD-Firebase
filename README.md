@@ -13,7 +13,7 @@
 
 ## Professor
 
-- Prof. M. Sc. Will Machado
+- Will Machado
 
 ### Executar no celular (Expo Go)
 
