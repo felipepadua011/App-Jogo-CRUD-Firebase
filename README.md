@@ -8,7 +8,8 @@
 
 ## Integrantes
 
-- Felipe Pereira de Padua (felipepadua011 - felipe2007padua@gmail.com)
+- Felipe Pereira de Padua 
+- João Pedro Zaghi
 
 ## Professor
 
